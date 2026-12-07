@@ -13,7 +13,7 @@
 import logging
 
 from datalad.interface.base import Interface
-from datalad.interface.utils import eval_results
+from datalad.interface.base import eval_results
 from datalad.interface.base import build_doc
 from datalad.interface.results import get_status_dict
 from datalad.support.constraints import (
@@ -217,12 +217,12 @@ def _cfg_dataset(ds, url, project, subject, experiment, collection,
         cfgvar = f'datalad.xnat.default.{k}'
         if v is None:
             if cfgvar in config:
-                config.unset(cfgvar, where='dataset', reload=False)
+                config.unset(cfgvar, scope='branch', reload=False)
         else:
             config.set(
                 cfgvar,
                 ' '.join(v) if isinstance(v, list) else v,
-                where='dataset',
+                scope='branch',
                 reload=False)
 
     ds.save(

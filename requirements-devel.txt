@@ -2,3 +2,4 @@
 -e .[devel]
 sphinx
 sphinx_rtd_theme
+setuptools

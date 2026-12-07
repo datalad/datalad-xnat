@@ -14,7 +14,7 @@ import logging
 from pathlib import PurePosixPath
 
 from datalad.interface.base import Interface
-from datalad.interface.utils import eval_results
+from datalad.interface.base import eval_results
 from datalad.interface.base import build_doc
 
 from datalad.support.param import Parameter

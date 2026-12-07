@@ -217,12 +217,12 @@ def _cfg_dataset(ds, url, project, subject, experiment, collection,
         cfgvar = f'datalad.xnat.default.{k}'
         if v is None:
             if cfgvar in config:
-                config.unset(cfgvar, where='dataset', reload=False)
+                config.unset(cfgvar, scope='branch', reload=False)
         else:
             config.set(
                 cfgvar,
                 ' '.join(v) if isinstance(v, list) else v,
-                where='dataset',
+                scope='branch',
                 reload=False)
 
     ds.save(

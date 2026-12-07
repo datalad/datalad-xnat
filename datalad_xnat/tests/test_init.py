@@ -28,13 +28,13 @@ def test_invalid_url(dspath=None):
 
     ds = Dataset(dspath).create()
 
-    # URL not found:
+    # not an XNAT server (example.com answers 404 or 405, varying over time):
     res = ds.xnat_init('https://example.com',
                        project='no_such_DICOM',
                        credential='anonymous',
                        on_failure='ignore')
-    assert_result_count(res, 1, status='error',
-                        message='Request to XNAT server failed: Not Found')
+    assert_result_count(res, 1, status='error')
+    assert res[0]['message'].startswith('Request to XNAT server failed: ')
 
 # TODO:
 
